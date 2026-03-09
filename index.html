@@ -110,12 +110,11 @@
           <span class="shamrock-hover text-xl cursor-default select-none ml-1" role="img" aria-label="shamrock">🍀</span>
         </div>
 
-        <!-- RSVP Form — single inline row -->
-        <form id="rsvp-form" name="rsvp" method="POST" data-netlify="true" class="fade-up d4">
-          <input type="hidden" name="form-name" value="rsvp">
+        <!-- RSVP Form — standard HTML POST for Netlify -->
+        <form name="rsvp" method="POST" action="/thanks.html" data-netlify="true" class="fade-up d4">
           <div class="flex items-center justify-center gap-3">
             <p class="font-chalk text-gold text-lg gold-glow shrink-0">RSVP</p>
-            <input type="text" id="name" name="name" required placeholder="Your name"
+            <input type="text" name="name" required placeholder="Your name"
               class="bg-chalk/[0.06] border border-chalk/[0.1] rounded-lg px-3 py-1.5 text-sm text-chalk placeholder-chalk/30 font-body outline-none w-48 transition-colors duration-200">
             <button type="submit" name="attending" value="yes"
               class="bg-irish hover:bg-irish/80 active:scale-95 text-chalk font-body text-sm font-medium px-4 py-1.5 rounded-lg transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold/50 focus-visible:outline-offset-2 shrink-0"
@@ -129,51 +128,11 @@
           </div>
         </form>
 
-        <!-- RSVP Success -->
-        <div id="rsvp-success" class="hidden text-center py-2">
-          <p class="font-chalk text-gold text-xl gold-glow" id="success-msg">🍀 See you there!</p>
-        </div>
-
       </div>
     </div>
 
   </main>
 
-  <script>
-    const form = document.getElementById('rsvp-form');
-    const success = document.getElementById('rsvp-success');
-    const successMsg = document.getElementById('success-msg');
-
-    form.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON' && e.target.type === 'submit') {
-        e.preventDefault();
-        const name = form.querySelector('#name');
-        if (!name.value.trim()) { name.focus(); return; }
-
-        const attending = e.target.value;
-        const body = new URLSearchParams({
-          'form-name': 'rsvp',
-          name: name.value.trim(),
-          attending,
-        });
-
-        // Submit to Netlify (silently fails locally, that's fine)
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).catch(() => {});
-
-        // Show success
-        form.classList.add('hidden');
-        success.classList.remove('hidden');
-        successMsg.textContent = attending === 'yes'
-          ? `🍀 See you there, ${name.value.trim()}!`
-          : `We'll miss you, ${name.value.trim()}! 😢`;
-      }
-    });
-
-    // Focus style for input
-    const input = form.querySelector('#name');
-    input.addEventListener('focus', () => input.style.borderColor = 'rgba(212,168,75,0.4)');
-    input.addEventListener('blur', () => input.style.borderColor = '');
-  </script>
 
 </body>
 </html>

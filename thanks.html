@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP Received — O'Hare's Pub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { chalk: '#f5f0e8', board: '#1a1a1a', gold: '#d4a84b', irish: '#1b6b3a' },
+          fontFamily: { chalk: ['"Covered By Your Grace"', 'cursive'], body: ['"DM Sans"', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .gold-glow { text-shadow: 0 0 14px rgba(212,168,75,0.35), 0 0 40px rgba(212,168,75,0.12); }
+    .page-bg {
+      background-image:
+        linear-gradient(to bottom, rgba(26,26,26,0) 0%, rgba(26,26,26,0) 40%, rgba(26,26,26,0.5) 100%),
+        url('green-beer-and-clover-on-wooden-counter-st-patric-2026-01-05-19-54-26-utc.jpg');
+      background-size: cover;
+      background-position: center 25%;
+    }
+    .glass {
+      background: rgba(26,26,26,0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-body text-chalk antialiased">
+  <main class="page-bg relative h-full w-full flex items-center justify-center">
+    <div class="glass rounded-2xl px-10 py-8 text-center max-w-md mx-4" style="box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+      <span class="text-5xl block mb-3">🍀</span>
+      <h1 class="font-chalk text-3xl md:text-4xl gold-glow mb-2" style="color: #d4a84b;">RSVP Received!</h1>
+      <p class="font-body text-chalk/60 text-sm mb-4">See you at O'Hare's on March 17th.</p>
+      <a href="/" class="inline-block font-body text-sm text-gold hover:text-gold/80 underline underline-offset-4 transition-colors duration-200">← Back to invite</a>
+    </div>
+  </main>
+</body>
+</html>
