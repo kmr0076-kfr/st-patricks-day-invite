@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>St. Patrick's Day — O'Hare's Pub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chalk: '#f5f0e8',
+            board: '#1a1a1a',
+            gold: '#d4a84b',
+            irish: '#1b6b3a',
+          },
+          fontFamily: {
+            chalk: ['"Covered By Your Grace"', 'cursive'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { overflow-y: auto; }
+
+    .gold-glow { text-shadow: 0 0 14px rgba(212,168,75,0.35), 0 0 40px rgba(212,168,75,0.12); }
+    .chalk-text { text-shadow: 0 0 10px rgba(245,240,232,0.2); }
+
+    .page-bg {
+      background-image:
+        linear-gradient(to bottom, rgba(26,26,26,0) 0%, rgba(26,26,26,0) 40%, rgba(26,26,26,0.5) 100%),
+        url('green-beer-and-clover-on-wooden-counter-st-patric-2026-01-05-19-54-26-utc.jpg');
+      background-size: cover;
+      background-position: center 25%;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.2s; }
+    .d3 { animation-delay: 0.3s; }
+    .d4 { animation-delay: 0.4s; }
+    .d5 { animation-delay: 0.5s; }
+    .d6 { animation-delay: 0.6s; }
+    .d7 { animation-delay: 0.7s; }
+
+    .glass {
+      background: rgba(26,26,26,0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    @keyframes shamrockBounce {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-8deg) scale(1.1); }
+      75% { transform: rotate(8deg) scale(1.1); }
+    }
+    .shamrock-hover:hover { animation: shamrockBounce 0.5s cubic-bezier(0.22,1,0.36,1); }
+  </style>
+</head>
+<body class="font-body text-chalk antialiased">
+
+  <main class="page-bg relative min-h-full w-full flex flex-col justify-end">
+
+    <!-- Bottom content panel -->
+    <div class="glass border-t border-chalk/[0.08] px-6 md:px-12 py-4 md:py-5">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Title row — compact -->
+        <div class="fade-up text-center mb-3">
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-gold/80">Tuesday, March 17, 2026</p>
+          <p class="font-chalk text-chalk/70 text-base chalk-text leading-tight">You're Invited to</p>
+          <h1 class="font-chalk text-3xl md:text-5xl leading-[0.9] tracking-tight gold-glow" style="color: #d4a84b;">O'Hare's Pub</h1>
+          <p class="font-body text-chalk/50 text-xs mt-1 tracking-wide">Colum, Connor &amp; Kevin are heading out for Paddy's Day</p>
+        </div>
+
+        <!-- Details — single horizontal row with dividers -->
+        <div class="fade-up d2 flex items-center justify-center gap-6 md:gap-10 mb-3 text-center">
+          <div>
+            <p class="font-chalk text-gold text-lg md:text-xl gold-glow leading-tight">📅 When</p>
+            <p class="font-body text-chalk/60 text-xs md:text-sm">Tuesday, March 17</p>
+          </div>
+          <div class="w-px h-8 bg-chalk/10"></div>
+          <div>
+            <p class="font-chalk text-gold text-lg md:text-xl gold-glow leading-tight">🕓 Leaving Office</p>
+            <p class="font-body text-chalk/60 text-xs md:text-sm">4:00 PM sharp</p>
+          </div>
+          <div class="w-px h-8 bg-chalk/10"></div>
+          <div>
+            <p class="font-chalk text-gold text-lg md:text-xl gold-glow leading-tight">🍺 The Plan</p>
+            <p class="font-body text-chalk/60 text-xs md:text-sm">Office → Uber → O'Hare's Pub, Richmond</p>
+          </div>
+        </div>
+
+        <!-- Uber row — compact -->
+        <div class="fade-up d3 flex items-center justify-center gap-2 mb-3 text-center">
+          <span class="text-lg">🚗</span>
+          <p class="font-chalk text-gold text-base md:text-lg gold-glow">Ubers are on Whistler Trading</p>
+          <span class="text-chalk/40 text-xs font-body">— to the office, to the pub, and home afterward</span>
+          <span class="shamrock-hover text-xl cursor-default select-none ml-1" role="img" aria-label="shamrock">🍀</span>
+        </div>
+
+        <!-- RSVP Form — single inline row -->
+        <form id="rsvp-form" name="rsvp" method="POST" data-netlify="true" class="fade-up d4">
+          <input type="hidden" name="form-name" value="rsvp">
+          <div class="flex items-center justify-center gap-3">
+            <p class="font-chalk text-gold text-lg gold-glow shrink-0">RSVP</p>
+            <input type="text" id="name" name="name" required placeholder="Your name"
+              class="bg-chalk/[0.06] border border-chalk/[0.1] rounded-lg px-3 py-1.5 text-sm text-chalk placeholder-chalk/30 font-body outline-none w-48 transition-colors duration-200">
+            <button type="submit" name="attending" value="yes"
+              class="bg-irish hover:bg-irish/80 active:scale-95 text-chalk font-body text-sm font-medium px-4 py-1.5 rounded-lg transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold/50 focus-visible:outline-offset-2 shrink-0"
+              style="box-shadow: 0 2px 8px rgba(27,107,58,0.3);">
+              I'm In 🍀
+            </button>
+            <button type="submit" name="attending" value="no"
+              class="bg-chalk/[0.08] hover:bg-chalk/[0.12] active:scale-95 text-chalk/60 font-body text-sm px-3 py-1.5 rounded-lg transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk/30 focus-visible:outline-offset-2 border border-chalk/[0.08] shrink-0">
+              Can't Make It
+            </button>
+          </div>
+        </form>
+
+        <!-- RSVP Success -->
+        <div id="rsvp-success" class="hidden text-center py-2">
+          <p class="font-chalk text-gold text-xl gold-glow" id="success-msg">🍀 See you there!</p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById('rsvp-form');
+    const success = document.getElementById('rsvp-success');
+    const successMsg = document.getElementById('success-msg');
+
+    form.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON' && e.target.type === 'submit') {
+        e.preventDefault();
+        const name = form.querySelector('#name');
+        if (!name.value.trim()) { name.focus(); return; }
+
+        const attending = e.target.value;
+        const body = new URLSearchParams({
+          'form-name': 'rsvp',
+          name: name.value.trim(),
+          attending,
+        });
+
+        // Submit to Netlify (silently fails locally, that's fine)
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).catch(() => {});
+
+        // Show success
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        successMsg.textContent = attending === 'yes'
+          ? `🍀 See you there, ${name.value.trim()}!`
+          : `We'll miss you, ${name.value.trim()}! 😢`;
+      }
+    });
+
+    // Focus style for input
+    const input = form.querySelector('#name');
+    input.addEventListener('focus', () => input.style.borderColor = 'rgba(212,168,75,0.4)');
+    input.addEventListener('blur', () => input.style.borderColor = '');
+  </script>
+
+</body>
+</html>
