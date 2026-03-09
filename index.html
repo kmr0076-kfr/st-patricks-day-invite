@@ -110,23 +110,38 @@
           <span class="shamrock-hover text-xl cursor-default select-none ml-1" role="img" aria-label="shamrock">🍀</span>
         </div>
 
-        <!-- RSVP Form — standard HTML POST for Netlify -->
-        <form name="rsvp" method="POST" action="/thanks.html" data-netlify="true" class="fade-up d4">
-          <div class="flex items-center justify-center gap-3">
-            <p class="font-chalk text-gold text-lg gold-glow shrink-0">RSVP</p>
-            <input type="text" name="name" required placeholder="Your name"
-              class="bg-chalk/[0.06] border border-chalk/[0.1] rounded-lg px-3 py-1.5 text-sm text-chalk placeholder-chalk/30 font-body outline-none w-48 transition-colors duration-200">
-            <button type="submit" name="attending" value="yes"
+        <!-- RSVP — two forms sharing one name input via JS -->
+        <div class="fade-up d4 flex items-center justify-center gap-3">
+          <p class="font-chalk text-gold text-lg gold-glow shrink-0">RSVP</p>
+          <input type="text" id="rsvp-name" required placeholder="Your name"
+            class="bg-chalk/[0.06] border border-chalk/[0.1] rounded-lg px-3 py-1.5 text-sm text-chalk placeholder-chalk/30 font-body outline-none w-48 transition-colors duration-200">
+          <form name="rsvp" method="POST" action="/thanks.html" data-netlify="true" class="inline">
+            <input type="hidden" name="name" id="name-yes">
+            <input type="hidden" name="attending" value="yes">
+            <button type="submit"
               class="bg-irish hover:bg-irish/80 active:scale-95 text-chalk font-body text-sm font-medium px-4 py-1.5 rounded-lg transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold/50 focus-visible:outline-offset-2 shrink-0"
               style="box-shadow: 0 2px 8px rgba(27,107,58,0.3);">
               I'm In 🍀
             </button>
-            <button type="submit" name="attending" value="no"
+          </form>
+          <form name="rsvp-decline" method="POST" action="/sorry.html" data-netlify="true" class="inline">
+            <input type="hidden" name="name" id="name-no">
+            <input type="hidden" name="attending" value="no">
+            <button type="submit"
               class="bg-chalk/[0.08] hover:bg-chalk/[0.12] active:scale-95 text-chalk/60 font-body text-sm px-3 py-1.5 rounded-lg transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk/30 focus-visible:outline-offset-2 border border-chalk/[0.08] shrink-0">
               Can't Make It
             </button>
-          </div>
-        </form>
+          </form>
+        </div>
+        <script>
+          document.querySelectorAll('form').forEach(f => {
+            f.addEventListener('submit', (e) => {
+              const name = document.getElementById('rsvp-name').value.trim();
+              if (!name) { e.preventDefault(); document.getElementById('rsvp-name').focus(); return; }
+              f.querySelector('input[name="name"]').value = name;
+            });
+          });
+        </script>
 
       </div>
     </div>
