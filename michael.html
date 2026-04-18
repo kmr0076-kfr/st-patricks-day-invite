@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In Loving Memory — Michael Reid</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#14110e',
+            velvet: '#1f1a15',
+            parch:  '#ece3d0',
+            bone:   '#f5efe3',
+            brass:  '#b8945f',
+            brassLite: '#d9bc86',
+            sage:   '#6d7a5a',
+            dusk:   '#7a5c4d',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { margin: 0; }
+    body {
+      background:
+        radial-gradient(1200px 700px at 18% 8%,  rgba(184,148,95,0.18), transparent 60%),
+        radial-gradient(900px 600px at 85% 92%, rgba(109,122,90,0.16), transparent 60%),
+        radial-gradient(700px 500px at 50% 50%, rgba(122,92,77,0.10), transparent 70%),
+        #14110e;
+      color: #f5efe3;
+      min-height: 100vh;
+    }
+    /* subtle grain */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.9 0 0 0 0 0.78 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      z-index: 0;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+    }
+    .smallcaps {
+      font-family: 'Inter', system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      font-weight: 500;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(245,239,227,0.06) inset,
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        0 50px 120px -30px rgba(184,148,95,0.22);
+    }
+    .portrait-frame::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(20,17,14,0.45) 0%, rgba(20,17,14,0) 45%),
+        linear-gradient(0deg, rgba(184,148,95,0.06), rgba(184,148,95,0.06));
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .portrait-frame::before {
+      content: "";
+      position: absolute; inset: 0;
+      border: 1px solid rgba(245,239,227,0.10);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(217,188,134,0.55), transparent);
+    }
+
+    .brass-text {
+      background: linear-gradient(180deg, #e9cf9e 0%, #b8945f 55%, #8c6a3d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade { opacity: 0; animation: fadeUp 1s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .d1 { animation-delay: 0.15s; }
+    .d2 { animation-delay: 0.35s; }
+    .d3 { animation-delay: 0.55s; }
+    .d4 { animation-delay: 0.75s; }
+    .d5 { animation-delay: 0.95s; }
+    .d6 { animation-delay: 1.15s; }
+
+    .ornament {
+      display: inline-block;
+      width: 8px; height: 8px;
+      transform: rotate(45deg);
+      background: #b8945f;
+      box-shadow: 0 0 18px rgba(184,148,95,0.45);
+    }
+
+    .drop::first-letter {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-style: italic;
+      float: left;
+      font-size: 3.6rem;
+      line-height: 0.9;
+      padding: 0.35rem 0.6rem 0 0;
+      color: #d9bc86;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <main class="relative z-10 max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20">
+
+    <!-- Top mark -->
+    <header class="fade text-center mb-12 md:mb-16">
+      <div class="smallcaps text-[11px] md:text-xs text-brass/80">In Loving Memory</div>
+      <div class="mt-4 flex items-center justify-center gap-4">
+        <span class="block w-20 md:w-28 h-px bg-brass/40"></span>
+        <span class="ornament"></span>
+        <span class="block w-20 md:w-28 h-px bg-brass/40"></span>
+      </div>
+    </header>
+
+    <!-- Hero: portrait + name -->
+    <section class="grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+
+      <!-- Portrait -->
+      <div class="fade d1 md:col-span-5">
+        <div class="portrait-frame aspect-[3/4] bg-velvet relative">
+          <img src="michael-reid.jpg" alt="Michael Reid"
+               class="absolute inset-0 w-full h-full object-cover"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x1200/1f1a15/b8945f/?text=%0A%0AMichael+Reid%0A1952+%E2%80%94+2026';">
+        </div>
+        <p class="mt-4 text-center smallcaps text-[10px] text-parch/40">A life well lived</p>
+      </div>
+
+      <!-- Name block -->
+      <div class="md:col-span-7">
+        <p class="fade d2 smallcaps text-[11px] md:text-xs text-brass/80 mb-5">Celebrating the Life of</p>
+
+        <h1 class="fade d3 display brass-text text-[2.9rem] sm:text-6xl md:text-7xl leading-[0.95]">
+          Michael Reid
+        </h1>
+
+        <div class="fade d4 mt-6 flex items-center gap-5">
+          <div class="text-center">
+            <div class="smallcaps text-[10px] text-parch/50">Born</div>
+            <div class="serif italic text-parch text-xl md:text-2xl mt-1">September 23, 1952</div>
+          </div>
+          <div class="serif text-brass text-3xl md:text-4xl leading-none">—</div>
+          <div class="text-center">
+            <div class="smallcaps text-[10px] text-parch/50">At Rest</div>
+            <div class="serif italic text-parch text-xl md:text-2xl mt-1">April 18, 2026</div>
+          </div>
+        </div>
+
+        <p class="fade d5 mt-8 display italic text-brassLite text-2xl md:text-3xl leading-snug max-w-xl">
+          A life of love, laughter, <span class="whitespace-nowrap">and a little luck.</span>
+        </p>
+
+        <p class="fade d6 mt-4 serif text-parch/75 text-lg md:text-xl italic leading-snug max-w-xl">
+          Father. Friend. Fisherman. Forever loved.
+        </p>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="fade d6 mt-16 md:mt-20 flex items-center justify-center gap-4">
+      <span class="block w-24 md:w-40 h-px bg-brass/30"></span>
+      <span class="ornament"></span>
+      <span class="block w-24 md:w-40 h-px bg-brass/30"></span>
+    </div>
+
+    <!-- Tribute -->
+    <section class="fade d6 mt-14 md:mt-20 grid md:grid-cols-12 gap-10 md:gap-14">
+
+      <div class="md:col-span-5">
+        <p class="smallcaps text-[11px] text-brass/80 mb-4">Remembering Michael</p>
+        <h2 class="display text-4xl md:text-5xl leading-[1.02] text-bone">
+          A husband, a hero, the <span class="italic brass-text">heart of the home.</span>
+        </h2>
+      </div>
+
+      <div class="md:col-span-7 space-y-6 text-parch/85 leading-[1.75] text-[1.05rem]">
+        <p class="drop">
+          Michael lived the way he loved — fully, generously, and with a grin that could light up a room. A beloved husband, a devoted father, a doting grandfather, and a quiet mentor to anyone lucky enough to cross his path, he carried his family through seventy-three years of memory, meaning, and mischief.
+        </p>
+        <p>
+          He had a passion for life and all its little surprises: a clever wager, a winning ticket, a lucky number scratched off at the kitchen counter. But the real jackpot, he always said, was the small, sticky hands of his grandchildren wrapping around his fingers.
+        </p>
+        <p>
+          Patient with his people, playful with his grandkids, proud of his family — Michael was the kind of man who made ordinary days feel like a gift. He leaves behind a lifetime of stories, a thousand inside jokes, and a love that outlasts any goodbye.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="fade d6 mt-20 md:mt-28 max-w-3xl mx-auto text-center">
+      <div class="rule mb-10"></div>
+      <p class="display italic text-2xl md:text-[2rem] leading-snug text-bone/90">
+        &ldquo;Those we love don&rsquo;t go away, they walk beside us every day —
+        unseen, unheard, but always near, still loved, still missed,
+        and very dear.&rdquo;
+      </p>
+      <div class="rule mt-10"></div>
+    </section>
+
+    <!-- Footer mark -->
+    <footer class="mt-20 md:mt-28 text-center">
+      <div class="flex items-center justify-center gap-4 mb-5">
+        <span class="block w-16 md:w-24 h-px bg-brass/30"></span>
+        <span class="ornament"></span>
+        <span class="block w-16 md:w-24 h-px bg-brass/30"></span>
+      </div>
+      <p class="smallcaps text-[10px] text-parch/40">Forever in our hearts &middot; 1952 &mdash; 2026</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
